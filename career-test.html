@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职达校园·职业性格测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .intro-section {
+            text-align: center;
+        }
+
+        .intro-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+
+        .intro-section p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .rules {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .rules h3 {
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .rules ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rules li {
+            color: var(--text-light);
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .rules li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .question-section {
+            display: none;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .question-dimension {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: grid;
+            gap: 16px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-color);
+        }
+
+        .option.selected {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .option-letter {
+            background: var(--primary-color);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-letter {
+            background: var(--success-color);
+        }
+
+        .option-text {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            padding-top: 4px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 32px;
+        }
+
+        .nav-btn {
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.prev {
+            background: #f1f5f9;
+            color: var(--text-dark);
+        }
+
+        .nav-btn.prev:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+
+        .nav-btn.next {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .nav-btn.next:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .result-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .score-max {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .personality-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .personality-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .personality-title {
+            font-size: 1.8rem;
+            color: #92400e;
+            margin-bottom: 8px;
+        }
+
+        .personality-desc {
+            color: #b45309;
+            font-size: 1.1rem;
+        }
+
+        .traits-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .trait-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .trait-card.advantages {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .trait-card.disadvantages {
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .trait-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .trait-card.advantages .trait-title {
+            color: var(--success-color);
+        }
+
+        .trait-card.disadvantages .trait-title {
+            color: var(--danger-color);
+        }
+
+        .trait-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .trait-list li {
+            color: var(--text-dark);
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .trait-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+
+        .career-path {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .career-path h4 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .career-path p {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .retry-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .retry-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-home a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-home a:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 640px) {
+            .scores-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .traits-section {
+                grid-template-columns: 1fr;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .option {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>职达校园·职业性格测试</h1>
+            <p>探索你的职业倾向与新媒体能力适配度</p>
+        </div>
+
+        <div class="card intro-section" id="introSection">
+            <h2>大学生职业倾向与新媒体能力适配测评</h2>
+            <p><strong>测评问卷（18题 单选｜预计作答5分钟）</strong></p>
+            
+            <div class="rules">
+                <h3>答题说明</h3>
+                <ul>
+                    <li>请根据自身真实情况选择最贴合的选项，答案无对错之分</li>
+                    <li>每题仅限选1项</li>
+                    <li>计分规则：A=5分、B=4分、C=2分、D=1分</li>
+                </ul>
+            </div>
+
+            <button class="start-btn" onclick="startTest()">开始测试</button>
+        </div>
+
+        <div class="card question-section" id="questionSection">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-header">
+                <span class="question-number" id="questionNumber">1</span>
+                <span class="question-dimension" id="questionDimension">维度一：专业适配度</span>
+            </div>
+
+            <div class="question-text" id="questionText">问题将在这里显示</div>
+
+            <div class="options" id="optionsContainer">
+                <div class="option" data-option="A" onclick="selectOption('A')">
+                    <span class="option-letter">A</span>
+                    <span class="option-text" id="optionA">选项A</span>
+                </div>
+                <div class="option" data-option="B" onclick="selectOption('B')">
+                    <span class="option-letter">B</span>
+                    <span class="option-text" id="optionB">选项B</span>
+                </div>
+                <div class="option" data-option="C" onclick="selectOption('C')">
+                    <span class="option-letter">C</span>
+                    <span class="option-text" id="optionC">选项C</span>
+                </div>
+                <div class="option" data-option="D" onclick="selectOption('D')">
+                    <span class="option-letter">D</span>
+                    <span class="option-text" id="optionD">选项D</span>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn prev" id="prevBtn" disabled onclick="prevQuestion()">上一题</button>
+                <button class="nav-btn next" id="nextBtn" disabled onclick="nextQuestion()">下一题</button>
+            </div>
+        </div>
+
+        <div class="card result-section" id="resultSection">
+            <div class="result-header">
+                <h2 class="result-title">测评结果</h2>
+                <p class="result-subtitle">基于您的作答，以下是您的职业性格分析</p>
+            </div>
+
+            <div class="scores-grid">
+                <div class="score-card">
+                    <div class="score-label">专业适配度</div>
+                    <div class="score-value" id="score1">0</div>
+                    <div class="score-max">/ 30分</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">新媒体兴趣实践</div>
+                    <div class="score-value" id="score2">0</div>
+                    <div class="score-max">/ 30分</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">职业规划清晰度</div>
+                    <div class="score-value" id="score3">0</div>
+                    <div class="score-max">/ 30分</div>
+                </div>
+            </div>
+
+            <div class="personality-card">
+                <div class="personality-icon" id="personalityIcon">🦋</div>
+                <h3 class="personality-title" id="personalityTitle">您的职业性格</h3>
+                <p class="personality-desc" id="personalityDesc">性格描述将在这里显示</p>
+            </div>
+
+            <div class="traits-section">
+                <div class="trait-card advantages">
+                    <h4 class="trait-title">
+                        <span>✨</span> 性格优势
+                    </h4>
+                    <ul class="trait-list" id="advantagesList"></ul>
+                </div>
+                <div class="trait-card disadvantages">
+                    <h4 class="trait-title">
+                        <span>💡</span> 性格短板
+                    </h4>
+                    <ul class="trait-list" id="disadvantagesList"></ul>
+                </div>
+            </div>
+
+            <div class="career-path">
+                <h4>🎯 适配岗位建议</h4>
+                <p id="careerSuggestion"></p>
+            </div>
+
+            <button class="retry-btn" onclick="resetTest()">重新测试</button>
+            
+            <div class="back-home">
+                <a href="ZhiDa-campus.html">← 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                dimension: '维度一：专业适配度',
+                question: '你对自身所学专业的认可度',
+                options: {
+                    A: '高度认同，愿意长期深耕',
+                    B: '比较认可，不排斥本专业',
+                    C: '态度平淡，对专业无所谓',
+                    D: '不认可，不愿从事本专业相关工作'
+                }
+            },
+            {
+                dimension: '维度一：专业适配度',
+                question: '所学专业知识与新媒体内容创作关联程度',
+                options: {
+                    A: '高度契合，极易结合产出内容',
+                    B: '中度相关，可以跨界融合搭配',
+                    C: '关联微弱，很难结合应用',
+                    D: '毫无关联，无法搭配创作'
+                }
+            },
+            {
+                dimension: '维度一：专业适配度',
+                question: '毕业后职业选择是否优先本专业赛道',
+                options: {
+                    A: '坚定深耕本专业相关工作',
+                    B: '优先本专业，备选其他行业',
+                    C: '随缘择业，不固定发展方向',
+                    D: '拒绝从事任何本专业相关工作'
+                }
+            },
+            {
+                dimension: '维度一：专业适配度',
+                question: '主动关注专业行业前沿资讯、动态频率',
+                options: {
+                    A: '高频主动学习、长期积累',
+                    B: '偶尔被动了解相关信息',
+                    C: '仅应付课内课业，不关注课外',
+                    D: '从不关注专业行业课外内容'
+                }
+            },
+            {
+                dimension: '维度一：专业适配度',
+                question: '是否愿意通过新媒体平台分享、科普专业知识',
+                options: {
+                    A: '非常愿意，主动创作相关内容',
+                    B: '可以尝试，不抵触相关创作',
+                    C: '觉得繁琐麻烦，不愿参与',
+                    D: '完全抵触，拒绝专业内容分享'
+                }
+            },
+            {
+                dimension: '维度一：专业适配度',
+                question: '你认为本专业背景能否提升新媒体职场竞争力',
+                options: {
+                    A: '差异化竞争优势极强',
+                    B: '有明显加分赋能作用',
+                    C: '作用微小，几乎无影响',
+                    D: '没有任何帮助与优势'
+                }
+            },
+            {
+                dimension: '维度二：新媒体兴趣与实践',
+                question: '日常拆解博主、UP主爆款内容逻辑与运营思路',
+                options: {
+                    A: '经常深度分析、复盘总结',
+                    B: '偶尔观看，简单思考逻辑',
+                    C: '只娱乐刷视频，从不分析',
+                    D: '很少接触短视频、社交平台'
+                }
+            },
+            {
+                dimension: '维度二：新媒体兴趣与实践',
+                question: '是否具备拍摄剪辑、运营个人新媒体账号相关经验',
+                options: {
+                    A: '长期运营账号，经验成熟丰富',
+                    B: '会基础操作，有简单实践经历',
+                    C: '只观看内容，从未动手实操',
+                    D: '完全不接触新媒体相关技能'
+                }
+            },
+            {
+                dimension: '维度二：新媒体兴趣与实践',
+                question: '你学习新媒体各项技能的核心目的',
+                options: {
+                    A: '赋能本专业，提升主业核心竞争力',
+                    B: '个人兴趣爱好，拓展综合能力',
+                    C: '探索跨界方向，尝试新职业',
+                    D: '计划全职转型自媒体、新媒体行业'
+                }
+            },
+            {
+                dimension: '维度二：新媒体兴趣与实践',
+                question: '长期投入时间学习、深耕新媒体行业的意愿',
+                options: {
+                    A: '十分坚定，愿意长期深耕坚持',
+                    B: '空闲学习，循序渐进慢慢积累',
+                    C: '短期尝试观望，未来不确定',
+                    D: '不愿投入时间，认为浪费精力'
+                }
+            },
+            {
+                dimension: '维度二：新媒体兴趣与实践',
+                question: '对待专业+新媒体跨界内容创作的态度',
+                options: {
+                    A: '积极主动，大胆尝试原创创作',
+                    B: '跟随行业趋势，跟风参与创作',
+                    C: '流程复杂繁琐，不愿主动尝试',
+                    D: '不认可跨界模式，拒绝参与'
+                }
+            },
+            {
+                dimension: '维度二：新媒体兴趣与实践',
+                question: '个人文案表达、镜头表现力、公众社交传播能力',
+                options: {
+                    A: '擅长外向表达，感染力与人缘极佳',
+                    B: '表达平稳正常，处于中等水平',
+                    C: '性格内向腼腆，不擅长公开表达',
+                    D: '极度内向社恐，回避公开展示'
+                }
+            },
+            {
+                dimension: '维度三：职业规划清晰度',
+                question: '自身未来3-5年职业发展目标清晰程度',
+                options: {
+                    A: '目标明确，发展路径完整清晰',
+                    B: '有大致方向，具体细节模糊',
+                    C: '职业迷茫，没有明确发展方向',
+                    D: '从未思考、规划未来职业'
+                }
+            },
+            {
+                dimension: '维度三：职业规划清晰度',
+                question: '你现阶段整体就业心态',
+                options: {
+                    A: '方向明确，仅缺少对应职业技能',
+                    B: '拥有大方向，发展路径不清晰',
+                    C: '十分迷茫，找不到自身职业方向',
+                    D: '顺其自然，不做任何职业规划'
+                }
+            },
+            {
+                dimension: '维度三：职业规划清晰度',
+                question: '能否清晰表述自身职业目标与岗位必备能力',
+                options: {
+                    A: '条理清晰，完整准确表述',
+                    B: '大致了解，内容不够细致全面',
+                    C: '笼统模糊，无法完整说清',
+                    D: '完全不清楚自身职业所需'
+                }
+            },
+            {
+                dimension: '维度三：职业规划清晰度',
+                question: '面对行业变动、职业路线调整适应能力',
+                options: {
+                    A: '灵活变通，快速适配全新环境',
+                    B: '平稳过渡，慢慢适应各类变化',
+                    C: '难以适应调整，容易焦虑内耗',
+                    D: '抗拒改变，固执不愿变动'
+                }
+            },
+            {
+                dimension: '维度三：职业规划清晰度',
+                question: '是否愿意根据测评结果调整个人职业发展路径',
+                options: {
+                    A: '积极配合，主动优化职业规划',
+                    B: '参考建议，适度调整发展方向',
+                    C: '不在意测评结果，坚持原有想法',
+                    D: '拒绝改变，固守自身原有规划'
+                }
+            },
+            {
+                dimension: '维度三：职业规划清晰度',
+                question: '面对新媒体行业职场竞争与挑战个人心态',
+                options: {
+                    A: '自信果敢，敢于迎接各类挑战',
+                    B: '踏实稳重，稳步提升自身能力',
+                    C: '内心焦虑，缺乏职场竞争底气',
+                    D: '消极佛系，逃避行业职场竞争'
+                }
+            }
+        ];
+
+        const personalityTypes = {
+            tiger: {
+                name: '老虎型（支配型）',
+                icon: '🐅',
+                description: '目标感强、果断高效的领导者',
+                advantages: ['目标感强', '果断高效', '执行力强', '敢于开拓新赛道'],
+                disadvantages: ['忽视细节', '人际沟通偏强硬，适合搭配考拉、猫头鹰型互补协作'],
+                careers: '账号操盘负责人、项目统筹、直播主控、市场开拓、账号变现运营'
+            },
+            peacock: {
+                name: '孔雀型（表达型）',
+                icon: '🦚',
+                description: '善于表达、社交能力强的创作者',
+                advantages: ['共情力强', '表达感染力足', '社交能力强', '极易打造爆款个人人设'],
+                disadvantages: ['做事浮躁', '细节把控不足，适合台前内容创作，不适合精细化后台工作'],
+                careers: '短视频出镜口播、人设IP打造、社群运营、直播话术、粉丝私域维护'
+            },
+            koala: {
+                name: '考拉型（耐心型）',
+                icon: '🐨',
+                description: '耐心持久、情绪稳定的守护者',
+                advantages: ['情绪稳定', '耐心持久', '抗压能力强', '擅长长期深耕赛道'],
+                disadvantages: ['处事犹豫', '抗拒突发变动，不适合快节奏开拓型岗位'],
+                careers: '长期账号运维、内容复盘沉淀、私域长效运营、长线IP稳步深耕'
+            },
+            owl: {
+                name: '猫头鹰型（精确型）',
+                icon: '🦉',
+                description: '逻辑严谨、注重细节的专业者',
+                advantages: ['逻辑严谨', '注重细节', '专业度高', '做事严谨极少出错'],
+                disadvantages: ['不懂灵活变通', '社交能力薄弱，适合幕后技术、质控类岗位'],
+                careers: '脚本文案打磨、内容数据复盘、精细剪辑、账号合规风控、内容质量审核'
+            },
+            chameleon: {
+                name: '变色龙型（整合型）',
+                icon: '🦋',
+                description: '适应力强、灵活变通的多面手',
+                advantages: ['适应力极强', '灵活变通', '人际圆滑', '适配全岗位工作'],
+                disadvantages: ['无突出极致特长', '需要聚焦单一领域长期深耕'],
+                careers: '跨界综合运营、团队协调统筹、账号全流程管理、多方商务对接'
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = [];
+        let scores = { dimension1: 0, dimension2: 0, dimension3: 0 };
+
+        const optionScores = { A: 5, B: 4, C: 2, D: 1 };
+
+        function startTest() {
+            document.getElementById('introSection').style.display = 'none';
+            document.getElementById('questionSection').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            document.getElementById('questionDimension').textContent = question.dimension;
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('optionA').textContent = question.options.A;
+            document.getElementById('optionB').textContent = question.options.B;
+            document.getElementById('optionC').textContent = question.options.C;
+            document.getElementById('optionD').textContent = question.options.D;
+
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            
+            if (answers[currentQuestion]) {
+                document.querySelector(`.option[data-option="${answers[currentQuestion]}"]`).classList.add('selected');
+                document.getElementById('nextBtn').disabled = false;
+            } else {
+                document.getElementById('nextBtn').disabled = true;
+            }
+
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        function selectOption(option) {
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelector(`.option[data-option="${option}"]`).classList.add('selected');
+            answers[currentQuestion] = option;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                calculateResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function calculateResults() {
+            scores = { dimension1: 0, dimension2: 0, dimension3: 0 };
+            
+            for (let i = 0; i < answers.length; i++) {
+                const score = optionScores[answers[i]];
+                if (i < 6) {
+                    scores.dimension1 += score;
+                } else if (i < 12) {
+                    scores.dimension2 += score;
+                } else {
+                    scores.dimension3 += score;
+                }
+            }
+
+            document.getElementById('score1').textContent = scores.dimension1;
+            document.getElementById('score2').textContent = scores.dimension2;
+            document.getElementById('score3').textContent = scores.dimension3;
+
+            const personality = determinePersonality();
+            
+            document.getElementById('personalityIcon').textContent = personality.icon;
+            document.getElementById('personalityTitle').textContent = personality.name;
+            document.getElementById('personalityDesc').textContent = personality.description;
+
+            const advantagesList = document.getElementById('advantagesList');
+            advantagesList.innerHTML = '';
+            personality.advantages.forEach(adv => {
+                const li = document.createElement('li');
+                li.textContent = adv;
+                advantagesList.appendChild(li);
+            });
+
+            const disadvantagesList = document.getElementById('disadvantagesList');
+            disadvantagesList.innerHTML = '';
+            personality.disadvantages.forEach(dis => {
+                const li = document.createElement('li');
+                li.textContent = dis;
+                disadvantagesList.appendChild(li);
+            });
+
+            document.getElementById('careerSuggestion').textContent = personality.careers;
+
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'block';
+        }
+
+        function determinePersonality() {
+            const d1 = scores.dimension1;
+            const d2 = scores.dimension2;
+            const d3 = scores.dimension3;
+
+            const maxScore = Math.max(d1, d2, d3);
+            const minScore = Math.min(d1, d2, d3);
+            const diff = maxScore - minScore;
+
+            if (diff <= 6) {
+                return personalityTypes.chameleon;
+            }
+
+            const types = [];
+            
+            if (d3 >= 21) {
+                types.push('tiger');
+            }
+            if (d2 >= 22) {
+                types.push('peacock');
+            }
+            if (d1 >= 20) {
+                types.push('owl');
+            }
+
+            if (d1 >= 16 && d1 <= 22 && d2 >= 16 && d2 <= 22 && d3 >= 16 && d3 <= 22) {
+                types.push('koala');
+            }
+
+            if (types.length === 0) {
+                return personalityTypes.chameleon;
+            }
+
+            const priority = ['tiger', 'peacock', 'owl', 'koala'];
+            for (const type of priority) {
+                if (types.includes(type)) {
+                    return personalityTypes[type];
+                }
+            }
+
+            return personalityTypes.chameleon;
+        }
+
+        function resetTest() {
+            currentQuestion = 0;
+            answers = [];
+            scores = { dimension1: 0, dimension2: 0, dimension3: 0 };
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('introSection').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

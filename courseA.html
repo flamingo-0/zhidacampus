@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A类课程 - 专业+新媒体融合</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0a1628;
+            --secondary-blue: #1a365d;
+            --accent-blue: #4299e1;
+            --accent-gold: #d4af37;
+            --light-bg: #f8fafc;
+            --text-dark: #1a202c;
+            --text-light: #4a5568;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-blue), #3182ce);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #3182ce 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .course-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .course-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .course-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-title i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .section-title h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .resource-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .resource-icon.video {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+        }
+
+        .resource-icon.pdf {
+            background: linear-gradient(135deg, #38a169, #319795);
+        }
+
+        .resource-icon.word {
+            background: linear-gradient(135deg, #3182ce, #2c5282);
+        }
+
+        .resource-info h4 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .resource-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .resource-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .resource-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .resource-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--accent-blue);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .download-btn:hover {
+            background-color: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: #e53e3e;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .play-btn:hover {
+            background-color: #c53030;
+            transform: translateY(-2px);
+        }
+
+        .course-intro {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .course-intro h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .course-intro p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        @media (max-width: 768px) {
+            .course-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="ZhiDa-campus.html" class="logo">
+                <div class="logo-icon">A</div>
+                <div class="logo-text">
+                    <h1>职达校园</h1>
+                    <p>CAMPUS TO CAREER</p>
+                </div>
+            </a>
+            <a href="ZhiDa-campus.html#courses" class="back-btn">
+                <i class="fas fa-arrow-left"></i> 返回课程中心
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="course-header">
+            <h2>专业+新媒体融合</h2>
+            <p>教授学生如何推动原专业与新媒体融合，成为"专业+新媒体"复合型特色人才，适应数字时代发展需求。</p>
+        </section>
+
+        <div class="course-container">
+            <div class="course-intro">
+                <h3><i class="fas fa-info-circle"></i> 课程简介</h3>
+                <p>本课程专为希望保留原专业又青睐新媒体的学生设计。通过学习，您将掌握如何将专业知识与新媒体技能相结合，打造独特的个人竞争力。课程涵盖专业内容的新媒体呈现方式、跨领域内容创作策略等核心模块。</p>
+            </div>
+
+            <div class="section-title">
+                <i class="fas fa-book-open"></i>
+                <h3>学习资源</h3>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon video">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="resource-info">
+                            <h4>专业融合入门课程</h4>
+                            <p>视频课程 · 12个专业融合案例详解</p>
+                        </div>
+                    </div>
+                    <div class="resource-desc">
+                        本课程通过12个真实案例，详细讲解不同专业如何与新媒体进行融合，涵盖教育、医疗、金融、法律等多个领域。
+                    </div>
+                    <div class="resource-meta">
+                        <span><i class="fas fa-clock"></i> 3小时20分钟</span>
+                        <span><i class="fas fa-eye"></i> 1,234 次观看</span>
+                    </div>
+                    <a href="resourses/专业融合入门课程.mp4" class="play-btn">
+                        <i class="fas fa-play"></i> 开始学习
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

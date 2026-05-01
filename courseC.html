@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C类课程 - 新媒体职业人才</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0a1628;
+            --secondary-blue: #1a365d;
+            --accent-purple: #9f7aea;
+            --accent-gold: #d4af37;
+            --light-bg: #f8fafc;
+            --text-dark: #1a202c;
+            --text-light: #4a5568;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-purple), #805ad5);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--accent-purple) 0%, #805ad5 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .course-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .course-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .course-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-title i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-purple);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .section-title h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .resource-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .resource-icon.video {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+        }
+
+        .resource-icon.pdf {
+            background: linear-gradient(135deg, #38a169, #319795);
+        }
+
+        .resource-icon.word {
+            background: linear-gradient(135deg, #3182ce, #2c5282);
+        }
+
+        .resource-icon.code {
+            background: linear-gradient(135deg, #d69e2e, #b7791f);
+        }
+
+        .resource-info h4 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .resource-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .resource-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .resource-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .resource-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--accent-purple);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .download-btn:hover {
+            background-color: #805ad5;
+            transform: translateY(-2px);
+        }
+
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: #e53e3e;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .play-btn:hover {
+            background-color: #c53030;
+            transform: translateY(-2px);
+        }
+
+        .course-intro {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .course-intro h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .course-intro p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .course-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="ZhiDa-campus.html" class="logo">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">
+                    <h1>职达校园</h1>
+                    <p>CAMPUS TO CAREER</p>
+                </div>
+            </a>
+            <a href="ZhiDa-campus.html#courses" class="back-btn">
+                <i class="fas fa-arrow-left"></i> 返回课程中心
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="course-header">
+            <h2>新媒体职业人才</h2>
+            <p>通过专项系统的培训助力成为专业的新媒体职业人才，掌握内容创作、平台运营、数据分析等核心能力。</p>
+        </section>
+
+        <div class="course-container">
+            <div class="course-intro">
+                <h3><i class="fas fa-info-circle"></i> 课程简介</h3>
+                <p>本课程专为决定彻底转向新媒体领域的用户设计。通过系统化的专业培训，您将全面掌握新媒体运营所需的核心技能，包括内容创作、平台运营、数据分析、用户增长等，成为具备实战能力的新媒体专业人才。</p>
+            </div>
+
+            <div class="section-title">
+                <i class="fas fa-book-open"></i>
+                <h3>学习资源</h3>
+            </div>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon video">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="resource-info">
+                            <h4>新媒体全流程实战教学</h4>
+                            <p>视频课程 · 从入门到精通</p>
+                        </div>
+                    </div>
+                    <div class="resource-desc">
+                        完整的新媒体运营实战课程，涵盖内容创作、平台规则、用户运营、数据分析等核心模块，由资深新媒体运营专家授课。
+                    </div>
+                    <div class="resource-meta">
+                        <span><i class="fas fa-clock"></i> 8小时45分钟</span>
+                        <span><i class="fas fa-eye"></i> 5,678 次观看</span>
+                    </div>
+                    <a href="resourses/C新媒体全流程实战教学.mp4" class="play-btn">
+                        <i class="fas fa-play"></i> 开始学习
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="resource-info">
+                            <h4>新媒体运营实战指南</h4>
+                            <p>PDF文档 · 专业运营手册</p>
+                        </div>
+                    </div>
+                    <div class="resource-desc">
+                        全面的新媒体运营实战指南，包含各大平台运营策略、内容创作技巧、数据分析方法等专业内容。
+                    </div>
+                    <div class="resource-meta">
+                        <span><i class="fas fa-file"></i> 180页</span>
+                        <span><i class="fas fa-download"></i> 2,345 次下载</span>
+                    </div>
+                    <a href="resourses/C新媒体运营实战指南.pdf" class="download-btn">
+                        <i class="fas fa-download"></i> 下载文档
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon word">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <div class="resource-info">
+                            <h4>运营工具与案例库</h4>
+                            <p>Word文档 · 工具与案例合集</p>
+                        </div>
+                    </div>
+                    <div class="resource-desc">
+                        收录50+实用运营工具推荐、30个成功案例深度分析、100+运营模板资源，助力高效运营。
+                    </div>
+                    <div class="resource-meta">
+                        <span><i class="fas fa-file"></i> 120页</span>
+                        <span><i class="fas fa-download"></i> 1,890 次下载</span>
+                    </div>
+                    <a href="resourses/C运营工具与案例库.pptx" class="download-btn">
+                        <i class="fas fa-download"></i> 下载文档
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon code">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="resource-info">
+                            <h4>真实账号运营实操训练</h4>
+                            <p>实战项目 · 手把手实操</p>
+                        </div>
+                    </div>
+                    <div class="resource-desc">
+                        跟随导师进行真实账号运营实操，从账号定位、内容规划到粉丝增长，全程实战指导。
+                    </div>
+                    <div class="resource-meta">
+                        <span><i class="fas fa-clock"></i> 4周训练周期</span>
+                        <span><i class="fas fa-users"></i> 500+ 学员参与</span>
+                    </div>
+                    <a href="resourses/C真实账号运营实操训练.mp4" class="play-btn">
+                        <i class="fas fa-play"></i> 开始学习
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

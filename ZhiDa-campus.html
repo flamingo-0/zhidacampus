@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职达校园 - CAMPUS TO CAREER</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0a1628;
+            --secondary-blue: #1a365d;
+            --dark-blue: #0d1b2a;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f0d75e;
+            --light-bg: #f8fafc;
+            --text-dark: #1a202c;
+            --text-light: #4a5568;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --success-green: #48bb78;
+            --warning-yellow: #ed8936;
+            --error-red: #fc8181;
+        }
+
+        body {
+            background-color: #f7fafc;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background: linear-gradient(135deg, white 0%, #f8fafc 100%);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(10, 22, 40, 0.4);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .logo-icon:before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: var(--accent-gold);
+            border-radius: 4px;
+            top: 10px;
+            left: 10px;
+        }
+
+        .logo-icon:after {
+            content: '';
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            background-color: white;
+            border-radius: 50%;
+            bottom: 10px;
+            right: 10px;
+        }
+
+        .logo-text h1 {
+            color: var(--accent-gold);
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-blue);
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-orange), var(--warning-yellow));
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover:after, nav a.active:after {
+            width: 100%;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 11px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-login:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-signup:hover {
+            background: linear-gradient(135deg, var(--accent-gold-light), #ffd700);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .hero {
+            padding: 80px 0 120px;
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.95) 0%, rgba(13, 27, 42, 0.92) 50%, rgba(26, 54, 93, 0.9) 100%);
+            position: relative;
+            overflow: hidden;
+            background-image: url('../images/hero/hero-banner.jpg');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at right, rgba(10, 22, 40, 0.7) 0%, transparent 60%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero-text h2 {
+            font-size: 3.2rem;
+            color: white;
+            margin-bottom: 24px;
+            line-height: 1.15;
+            font-weight: 800;
+        }
+
+        .hero-text h2 span {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform: perspective(1000px) rotateY(-3deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-orange));
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.1;
+            transform: rotate(5deg);
+        }
+
+        .main-features {
+            margin-top: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-title h2 {
+            font-size: 2.4rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .feature-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        .main-button {
+            aspect-ratio: 1.1;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .main-button:hover::before {
+            left: 100%;
+        }
+
+        .main-button:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .main-button.community {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+        }
+
+        .main-button.courses {
+            background: linear-gradient(135deg, #2f855a 0%, #38a169 100%);
+        }
+
+        .main-button.ai {
+            background: linear-gradient(135deg, #ed8936 0%, #f6ad55 100%);
+        }
+
+        .main-button.assessment {
+            background: linear-gradient(135deg, #9f7aea 0%, #b794f4 100%);
+        }
+
+        .button-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+        }
+
+        .button-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .button-text p {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            text-align: center;
+            padding: 0 20px;
+            line-height: 1.5;
+        }
+
+        .course-categories {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            align-items: stretch;
+        }
+
+        .category-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-top: 6px solid var(--primary-blue);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .category-card.A {
+            border-top-color: #4299e1;
+        }
+
+        .category-card.B {
+            border-top-color: #38b2ac;
+        }
+
+        .category-card.C {
+            border-top-color: #9f7aea;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .category-letter {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-right: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .A .category-letter {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+        }
+
+        .B .category-letter {
+            background: linear-gradient(135deg, #38b2ac, #319795);
+        }
+
+        .C .category-letter {
+            background: linear-gradient(135deg, #9f7aea, #805ad5);
+        }
+
+        .category-title h3 {
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .category-title p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .category-description {
+            margin-bottom: 28px;
+        }
+
+        .category-description p {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .category-resources {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex-grow: 1;
+            min-height: 200px;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            padding: 24px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #edf2f7 100%);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-grow: 1;
+            min-height: 90px;
+        }
+
+        .resource-item:hover {
+            background-color: #e8f4fd;
+            transform: translateX(8px);
+        }
+
+        .resource-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .video .resource-icon {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+        }
+
+        .document .resource-icon {
+            background: linear-gradient(135deg, #38a169, #319795);
+        }
+
+        .package .resource-icon {
+            background: linear-gradient(135deg, #d69e2e, #b7791f);
+        }
+
+        .resource-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .resource-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .architecture {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #edf2f7 100%);
+        }
+
+        .architecture-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .architecture-text h3 {
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        .architecture-text p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .architecture-list {
+            margin-top: 36px;
+        }
+
+        .architecture-item {
+            display: flex;
+            margin-bottom: 28px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .architecture-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .architecture-number {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(26, 95, 158, 0.3);
+        }
+
+        .architecture-details h4 {
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .architecture-details p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .architecture-image {
+            position: relative;
+        }
+
+        .architecture-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .community-section {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .community-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .community-sidebar {
+            width: 100%;
+        }
+
+        .community-nav {
+            background-color: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .community-nav h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .community-nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .community-nav li {
+            margin: 0;
+        }
+
+        .community-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            min-height: 80px;
+        }
+
+        .community-nav a:hover, .community-nav a.active {
+            background-color: var(--light-bg);
+            color: var(--primary-blue);
+        }
+
+        .community-nav .nav-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--light-bg);
+            color: var(--primary-blue);
+        }
+
+        .community-nav a.active .nav-icon {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .community-content {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            grid-column: 2;
+            position: relative;
+            z-index: 1;
+        }
+
+        .community-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .community-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .btn-new-post {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-hover));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 122, 69, 0.3);
+        }
+
+        .btn-new-post:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 122, 69, 0.4);
+        }
+
+        .posts-list {
+            padding: 20px;
+            position: relative;
+            z-index: 15;
+        }
+
+        .post-card {
+            padding: 24px;
+            border-radius: 14px;
+            background-color: #fafbfc;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            background-color: var(--light-bg);
+            transform: translateY(-2px);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .post-author {
+            flex: 1;
+        }
+
+        .post-author h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .post-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .post-tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .tag-discussion {
+            background-color: #e6fffa;
+            color: #319795;
+        }
+
+        .tag-question {
+            background-color: #fef3c7;
+            color: #d69e2e;
+        }
+
+        .tag-sharing {
+            background-color: #e0e7ff;
+            color: #6366f1;
+        }
+
+        .post-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .post-excerpt {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-footer {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .post-stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .post-stat i {
+            font-size: 0.9rem;
+        }
+
+        .post-stat:hover {
+            color: var(--primary-blue);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background-color: white;
+        }
+
+        .modal-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background-color: var(--light-bg);
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background-color: #e2e8f0;
+            color: var(--text-dark);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(26, 95, 158, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .btn-cancel {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            background-color: white;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background-color: var(--light-bg);
+        }
+
+        .btn-submit {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(26, 95, 158, 0.3);
+        }
+
+        .post-detail {
+            padding: 24px;
+        }
+
+        .post-detail .post-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .post-detail .post-content {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .post-detail .post-content p {
+            margin-bottom: 16px;
+        }
+
+        .comments-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .comments-section h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .comments-list {
+            margin-bottom: 24px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 14px;
+            padding: 20px;
+            background-color: #fafbfc;
+            border-radius: 14px;
+            margin-bottom: 16px;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .comment-author h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .comment-time {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .comment-text {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .comment-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .comment-action:hover {
+            color: var(--primary-blue);
+        }
+
+        .reply-form {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background-color: white;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .reply-form.active {
+            display: block;
+        }
+
+        .reply-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            min-height: 80px;
+            margin-bottom: 12px;
+            resize: vertical;
+        }
+
+        .reply-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .reply-form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .upload-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #edf2f7 100%);
+        }
+
+        .upload-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .upload-header {
+            padding: 28px 32px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+        }
+
+        .upload-header h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .upload-header p {
+            opacity: 0.9;
+            margin-top: 6px;
+        }
+
+        .upload-body {
+            padding: 32px;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 24px;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: var(--primary-blue);
+            background-color: #f8fafc;
+        }
+
+        .upload-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 25px rgba(26, 95, 158, 0.3);
+        }
+
+        .upload-text h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .upload-text p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .upload-text p span {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-list {
+            margin-bottom: 24px;
+        }
+
+        .file-list h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background-color: #fafbfc;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .file-item:hover {
+            background-color: var(--light-bg);
+        }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .file-icon.pdf {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+        }
+
+        .file-icon.doc {
+            background: linear-gradient(135deg, #3182ce, #2c5282);
+        }
+
+        .file-icon.image {
+            background: linear-gradient(135deg, #38a169, #2f855a);
+        }
+
+        .file-icon.video {
+            background: linear-gradient(135deg, #d69e2e, #b7791f);
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-info h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .file-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .file-size {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .file-remove {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background-color: #fee2e2;
+            color: #dc2626;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .file-remove:hover {
+            background-color: #fecaca;
+            transform: scale(1.1);
+        }
+
+        .upload-progress {
+            display: none;
+            margin-bottom: 24px;
+        }
+
+        .upload-progress.active {
+            display: block;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .upload-meta {
+            margin-bottom: 24px;
+        }
+
+        .upload-meta h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .upload-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .upload-success {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .upload-success.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 3rem;
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.3);
+        }
+
+        .success-message h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .success-message p {
+            color: var(--text-light);
+        }
+
+        .btn-back {
+            margin-top: 24px;
+            padding: 12px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(26, 95, 158, 0.3);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0a1628 0%, #0d1b2a 100%);
+            color: white;
+            padding: 60px 0 24px;
+            border-top: 2px solid var(--accent-gold);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            transform: translateX(6px);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-item i {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .ai-assistant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(10, 22, 40, 0.3);
+        }
+
+        .ai-assistant img {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 12px;
+            background-color: white;
+            padding: 2px;
+        }
+
+        .ai-assistant:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-text p {
+                margin: 0 auto 40px;
+            }
+
+            .community-container {
+                grid-template-columns: 1fr;
+            }
+
+            .community-sidebar {
+                position: static;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .architecture-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                padding: 16px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero-text h2 {
+                font-size: 2.4rem;
+            }
+
+            .hero {
+                padding: 60px 0 80px;
+            }
+
+            .feature-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 24px;
+            }
+
+            .secondary-features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-area">
+                    <img src="../images/icons/logo.png" alt="职达校园" class="logo-icon">
+                    <div class="logo-text">
+                        <h1>职达校园</h1>
+                        <p>CAMPUS TO CAREER</p>
+                    </div>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">首页</a></li>
+                        <li><a href="#architecture">平台架构</a></li>
+                        <li><a href="#courses">课程资源</a></li>
+                        <li><a href="#community">社群交流</a></li>
+                        <li><a href="#upload">文件上传</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-actions">
+                    <button class="btn btn-login"><i class="fas fa-user"></i> 登录</button>
+                    <button class="btn btn-signup"><i class="fas fa-user-plus"></i> 注册</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>连接未来，<span>职达梦想</span></h2>
+                        <p>为大学生提供一站式职业发展平台，整合社群交流、课程学习、能力评估与AI辅助，助力大学生职业规划与技能提升，精准对接企业人才需求。</p>
+                        <div class="main-features">
+                            <div class="section-title">
+                                <h2>平台核心功能</h2>
+                                <p>点击下方按钮进入主要功能区域</p>
+                            </div>
+                            
+                            <div class="feature-buttons">
+                                <a href="#community" class="main-button community">
+                                    <div class="button-icon">
+                                        <i class="fas fa-comments"></i>
+                                    </div>
+                                    <div class="button-text">
+                                        <h3>社群交流</h3>
+                                        <p>加入讨论，与志同道合的小伙伴一起交流学习</p>
+                                    </div>
+                                </a>
+                                
+                                <a href="#courses" class="main-button courses">
+                                    <div class="button-icon">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <div class="button-text">
+                                        <h3>课程学习</h3>
+                                        <p>职业规划与新媒体技能课程，助力能力提升</p>
+                                    </div>
+                                </a>
+                                
+                                <a href="#ai" class="main-button ai">
+                                    <div class="button-icon">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div class="button-text">
+                                        <h3>AI答疑辅助</h3>
+                                        <p>智能解答学习问题</p>
+                                    </div>
+                                </a>
+                                
+                                <a href="career-test.html" class="main-button assessment">
+                                    <div class="button-icon">
+                                        <i class="fas fa-clipboard-check"></i>
+                                    </div>
+                                    <div class="button-text">
+                                        <h3>职业性格测试</h3>
+                                        <p>了解自我职业倾向</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="architecture" id="architecture">
+            <div class="container">
+                <div class="section-title">
+                    <h2>平台架构与核心功能</h2>
+                    <p>基于"有技术、有运营、有组织"的平台架构思路，由课程体系、校园团队、实践与资源三大板块构成，三者相互嵌套、协同运行</p>
+                </div>
+                
+                <div class="architecture-content">
+                    <div class="architecture-text">
+                        <h3>"职达校园"平台设计</h3>
+                        <p>本平台围绕大学生职业发展核心问题，采用线上线下结合的模式，为大学生提供从职业规划到技能提升的一站式解决方案。</p>
+                        
+                        <div class="architecture-list">
+                            <div class="architecture-item">
+                                <div class="architecture-number">1</div>
+                                <div class="architecture-details">
+                                    <h4>社群交流板块</h4>
+                                    <p>核心社交板块，帮助参与者快速找到志同道合的小伙伴，搭建便捷的线上交流渠道。可按兴趣、地区、俱乐部归属划分不同社群。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="architecture-item">
+                                <div class="architecture-number">2</div>
+                                <div class="architecture-details">
+                                    <h4>课程学习板块</h4>
+                                    <p>参与者提升自身能力的核心板块，提供丰富多样的专属课程，涵盖基础入门、进阶提升、高阶实战等不同层次，适配不同阶段学习需求。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="architecture-item">
+                                <div class="architecture-number">3</div>
+                                <div class="architecture-details">
+                                    <h4>线下俱乐部</h4>
+                                    <p>校园俱乐部为核心载体，是平台线下自由交流、交友互动与学习赋能的核心落地场景，以职业规划为主要导向，传播校园正能量。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="architecture-image">
+                        <img src="../images/hero/architecture-diagram.png" alt="平台架构" onload="this.style.maxHeight='400px'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="course-categories" id="courses">
+            <div class="container">
+                <div class="section-title">
+                    <h2>课程资源分类</h2>
+                    <p>根据大学生职业发展方向，将课程分为三大类别，每类课程包含视频、文档、资料包等丰富资源</p>
+                </div>
+                
+                <div class="categories-grid">
+                    <a href="courseA.html" class="category-card-link">
+                        <div class="category-card A">
+                            <div class="category-header">
+                                <div class="category-letter">A</div>
+                                <div class="category-title">
+                                    <h3>专业+新媒体融合</h3>
+                                    <p>职业方向确定后希望保留原专业又青睐新媒体的用户</p>
+                                </div>
+                            </div>
+                            
+                            <div class="category-description">
+                                <p>教授学生如何推动原专业与新媒体融合，成为"专业+新媒体"复合型特色人才，适应数字时代发展需求。</p>
+                            </div>
+                            
+                            <div class="category-resources">
+                                <div class="resource-item video">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-play-circle"></i>
+                                    </div>
+                                    <div class="resource-info">
+                                        <h4>视频课程</h4>
+                                        <p>专业融合入门课程</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <a href="courseB.html" class="category-card-link">
+                        <div class="category-card B">
+                            <div class="category-header">
+                                <div class="category-letter">B</div>
+                                <div class="category-title">
+                                    <h3>职业规划+新媒体技能</h3>
+                                    <p>职业方向确定后决定坚守原专业的用户</p>
+                                </div>
+                            </div>
+                            
+                            <div class="category-description">
+                                <p>提供职业规划指导，并教授基本的新媒体技能作为提升就业竞争力的附加能力，拓宽职业发展道路。</p>
+                            </div>
+                            
+                            <div class="category-resources">
+                                <div class="resource-item video">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-play-circle"></i>
+                                    </div>
+                                    <div class="resource-info">
+                                        <h4>视频课程</h4>
+                                        <p>职业规划与技能提升系列</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="resource-item document">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <div class="resource-info">
+                                        <h4>学习文档</h4>
+                                        <p>职业发展路径规划手册</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <a href="courseC.html" class="category-card-link">
+                        <div class="category-card C">
+                            <div class="category-header">
+                                <div class="category-letter">C</div>
+                                <div class="category-title">
+                                    <h3>新媒体职业人才</h3>
+                                    <p>职业方向确定后决定彻底转向新媒体领域的用户</p>
+                                </div>
+                            </div>
+                            
+                            <div class="category-description">
+                                <p>通过专项系统的培训助力成为专业的新媒体职业人才，掌握内容创作、平台运营、数据分析等核心能力。</p>
+                            </div>
+                            
+                            <div class="category-resources">
+                                <div class="resource-item video">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-play-circle"></i>
+                                    </div>
+                                    <div class="resource-info">
+                                        <h4>视频课程</h4>
+                                        <p>新媒体全流程实战教学</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="resource-item document">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <div class="resource-info">
+                                        <h4>学习文档</h4>
+                                        <p>新媒体运营实战指南</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="resource-item package">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-box-open"></i>
+                                    </div>
+                                    <div class="resource-info">
+                                        <h4>资料包</h4>
+                                        <p>运营工具与案例库</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="resource-item video">
+                                    <div class="resource-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div class="resource-info">
+                                        <h4>实战项目</h4>
+                                        <p>真实账号运营实操训练</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="community-section" id="community">
+            <div class="container">
+                <div class="section-title">
+                    <h2>社群交流</h2>
+                    <p>加入讨论区，与志同道合的小伙伴一起交流学习、分享经验</p>
+                </div>
+                
+                <div class="community-container">
+                    <aside class="community-sidebar">
+                        <nav class="community-nav">
+                            <h4>讨论区</h4>
+                            <ul>
+                                <li><a href="#" class="active"><span class="nav-icon"><i class="fas fa-fire"></i></span> 热门讨论</a></li>
+                                <li><a href="#"><span class="nav-icon"><i class="fas fa-question-circle"></i></span> 问题求助</a></li>
+                                <li><a href="#"><span class="nav-icon"><i class="fas fa-lightbulb"></i></span> 经验分享</a></li>
+                                <li><a href="#"><span class="nav-icon"><i class="fas fa-calendar-alt"></i></span> 活动通知</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                    
+                    <div class="community-content">
+                        <div class="community-header">
+                            <h3>热门讨论</h3>
+                            <button class="btn-new-post" onclick="openNewPostModal()">
+                                <i class="fas fa-plus"></i> 发布帖子
+                            </button>
+                        </div>
+                        
+                        <div class="posts-list">
+                            <div class="post-card" onclick="openPostDetail(1)">
+                                <div class="post-header">
+                                    <div class="avatar">张</div>
+                                    <div class="post-author">
+                                        <h5>张明轩</h5>
+                                        <p class="post-meta">2小时前 · 职业规划</p>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="post-tag tag-question">提问</span>
+                                    </div>
+                                </div>
+                                <h3 class="post-title">大三学生如何规划新媒体方向的职业发展？</h3>
+                                <p class="post-excerpt">本人是大三学生，专业是市场营销，对新媒体运营很感兴趣。想请教各位学长学姐，如何在大学期间为新媒体方向的职业发展做准备？需要学习哪些技能？</p>
+                                <div class="post-footer">
+                                    <span class="post-stat"><i class="fas fa-eye"></i> 128</span>
+                                    <span class="post-stat"><i class="fas fa-comment"></i> 24</span>
+                                    <span class="post-stat"><i class="fas fa-thumbs-up"></i> 56</span>
+                                </div>
+                            </div>
+
+                            <div class="post-card" onclick="openPostDetail(2)">
+                                <div class="post-header">
+                                    <div class="avatar">李</div>
+                                    <div class="post-author">
+                                        <h5>李晓婷</h5>
+                                        <p class="post-meta">5小时前 · 经验分享</p>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="post-tag tag-sharing">分享</span>
+                                    </div>
+                                </div>
+                                <h3 class="post-title">分享我做小红书运营的半年经验</h3>
+                                <p class="post-excerpt">从0开始做小红书，半年时间粉丝突破5万。想和大家分享一下我的运营心得：内容定位、选题技巧、发布时间、互动策略等方面的经验...</p>
+                                <div class="post-footer">
+                                    <span class="post-stat"><i class="fas fa-eye"></i> 312</span>
+                                    <span class="post-stat"><i class="fas fa-comment"></i> 45</span>
+                                    <span class="post-stat"><i class="fas fa-thumbs-up"></i> 128</span>
+                                </div>
+                            </div>
+
+                            <div class="post-card" onclick="openPostDetail(3)">
+                                <div class="post-header">
+                                    <div class="avatar">王</div>
+                                    <div class="post-author">
+                                        <h5>王浩然</h5>
+                                        <p class="post-meta">昨天 · 新媒体技能</p>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="post-tag tag-discussion">讨论</span>
+                                    </div>
+                                </div>
+                                <h3 class="post-title">大家平时都用什么工具做视频剪辑？</h3>
+                                <p class="post-excerpt">最近想学视频剪辑，但是不知道该用什么软件。Pr、Final Cut Pro、剪映...太多选择了，想听听大家的建议，新手入门哪个比较好？</p>
+                                <div class="post-footer">
+                                    <span class="post-stat"><i class="fas fa-eye"></i> 256</span>
+                                    <span class="post-stat"><i class="fas fa-comment"></i> 67</span>
+                                    <span class="post-stat"><i class="fas fa-thumbs-up"></i> 89</span>
+                                </div>
+                            </div>
+
+                            <div class="post-card" onclick="openPostDetail(4)">
+                                <div class="post-header">
+                                    <div class="avatar">陈</div>
+                                    <div class="post-author">
+                                        <h5>陈思雨</h5>
+                                        <p class="post-meta">2天前 · 求职经验</p>
+                                    </div>
+                                    <div class="post-tags">
+                                        <span class="post-tag tag-sharing">分享</span>
+                                    </div>
+                                </div>
+                                <h3 class="post-title">拿到字节跳动新媒体运营offer的面经分享</h3>
+                                <p class="post-excerpt">刚刚拿到字节的offer，想和大家分享一下我的面试经历。从简历准备到三轮面试的全过程，希望能帮助到正在求职的同学们...</p>
+                                <div class="post-footer">
+                                    <span class="post-stat"><i class="fas fa-eye"></i> 512</span>
+                                    <span class="post-stat"><i class="fas fa-comment"></i> 89</span>
+                                    <span class="post-stat"><i class="fas fa-thumbs-up"></i> 234</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="upload-section" id="upload">
+            <div class="container">
+                <div class="section-title">
+                    <h2>课程文件上传</h2>
+                    <p>上传学习资料、作业文件或课程资源，支持多种格式</p>
+                </div>
+                
+                <div class="upload-container">
+                    <div class="upload-header">
+                        <h3>上传文件</h3>
+                        <p>支持 PDF、Word、Excel、图片、视频等格式，单个文件不超过 50MB</p>
+                    </div>
+                    
+                    <div class="upload-body">
+                        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text">
+                                <h4>点击或拖拽文件到此处上传</h4>
+                                <p>支持 <span>PDF</span>、<span>DOC/DOCX</span>、<span>XLS/XLSX</span>、<span>图片</span>、<span>视频</span> 等格式</p>
+                            </div>
+                        </div>
+                        
+                        <input type="file" id="fileInput" class="file-input" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif,.mp4,.mov">
+                        
+                        <div class="file-list" id="fileList" style="display: none;">
+                            <h4>已选择的文件</h4>
+                            <div id="filesContainer"></div>
+                        </div>
+                        
+                        <div class="upload-progress" id="uploadProgress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <p style="text-align: center; margin-top: 10px; color: var(--text-light);">上传中...</p>
+                        </div>
+                        
+                        <div class="upload-meta">
+                            <h4>文件信息</h4>
+                            <div class="meta-grid">
+                                <div class="form-group">
+                                    <label>文件标题</label>
+                                    <input type="text" id="fileTitle" placeholder="请输入文件标题">
+                                </div>
+                                <div class="form-group">
+                                    <label>所属课程</label>
+                                    <select id="courseSelect">
+                                        <option value="">请选择课程</option>
+                                        <option value="A">A类 - 专业+新媒体融合</option>
+                                        <option value="B">B类 - 职业规划+新媒体技能</option>
+                                        <option value="C">C类 - 新媒体职业人才</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>文件类型</label>
+                                    <select id="fileType">
+                                        <option value="">请选择类型</option>
+                                        <option value="video">视频课程</option>
+                                        <option value="document">学习文档</option>
+                                        <option value="package">资料包</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>描述</label>
+                                    <input type="text" id="fileDescription" placeholder="简单描述文件内容">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="upload-actions">
+                            <button class="btn-cancel" onclick="resetUpload()">取消</button>
+                            <button class="btn-submit" onclick="handleUpload()">上传文件</button>
+                        </div>
+                        
+                        <div class="upload-success" id="uploadSuccess">
+                            <div class="success-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="success-message">
+                                <h4>上传成功！</h4>
+                                <p>您的文件已成功上传，等待审核后即可发布</p>
+                            </div>
+                            <button class="btn-back" onclick="resetUpload()">继续上传</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>职达校园</h3>
+                    <p>连接校园与职场，助力大学生职业发展，打造一站式职业规划与技能提升平台。</p>
+                    <div style="margin-top: 20px;">
+                        <p><i class="fas fa-university"></i> 南通大学 NANTONG UNIVERSITY</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>平台功能</h3>
+                    <div class="footer-links">
+                        <a href="#community">社群交流</a>
+                        <a href="#courses">课程学习</a>
+                        <a href="#assessment">能力评估</a>
+                        <a href="#ai">AI答疑辅助</a>
+                        <a href="#upload">文件上传</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>课程分类</h3>
+                    <div class="footer-links">
+                        <a href="#courses">专业+新媒体融合</a>
+                        <a href="#courses">职业规划+新媒体技能</a>
+                        <a href="#courses">新媒体职业人才</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <div class="contact-info">
+                        <div class="contact-item"><i class="fas fa-map-marker-alt"></i>江苏省南通市崇川区啬园路9号</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2026 职达校园 CAMPUS TO CAREER. 版权所有.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-qq"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://www.doubao.com/chat/38422324503327490" target="_blank" class="ai-assistant" id="aiAssistant">
+        <img src="../images/icons/ai-assistant-icon.jpg" alt="AI助手" />
+    </a>
+
+    <div class="modal-overlay" id="newPostModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>发布新帖子</h3>
+                <button class="modal-close" onclick="closeModal('newPostModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>帖子标题</label>
+                    <input type="text" id="postTitle" placeholder="请输入帖子标题">
+                </div>
+                <div class="form-group">
+                    <label>分类</label>
+                    <select id="postCategory">
+                        <option value="discussion">讨论</option>
+                        <option value="question">提问</option>
+                        <option value="sharing">分享</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>内容</label>
+                    <textarea id="postContent" placeholder="请输入帖子内容..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="closeModal('newPostModal')">取消</button>
+                    <button class="btn-submit" onclick="submitPost()">发布</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="postDetailModal">
+        <div class="modal" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3>帖子详情</h3>
+                <button class="modal-close" onclick="closeModal('postDetailModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="postDetailBody">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const postsData = [
+            {
+                id: 1,
+                author: '张明轩',
+                avatar: '张',
+                time: '2小时前',
+                category: '职业规划',
+                tag: 'question',
+                title: '大三学生如何规划新媒体方向的职业发展？',
+                content: '本人是大三学生，专业是市场营销，对新媒体运营很感兴趣。想请教各位学长学姐，如何在大学期间为新媒体方向的职业发展做准备？需要学习哪些技能？\n\n目前我已经学习了一些基础的PS和PR，但感觉还不够系统。希望能得到一些建议，比如：\n\n1. 需要掌握哪些核心技能？\n2. 如何积累实战经验？\n3. 推荐哪些学习资源？\n4. 简历上应该突出哪些项目经历？\n\n非常感谢大家的帮助！',
+                views: 128,
+                comments: 24,
+                likes: 56,
+                replies: [
+                    { id: 1, author: '李学姐', avatar: '李', time: '1小时前', content: '建议先确定方向，新媒体运营也分很多细分领域，比如内容运营、用户运营、活动运营、短视频运营等。不同方向需要的技能不太一样。' },
+                    { id: 2, author: '王学长', avatar: '王', time: '1小时前', content: '技能方面，除了PS和PR，建议学习一下数据分析工具，比如Excel高级功能、SQL基础。另外文案写作能力也很重要。' },
+                    { id: 3, author: '陈同学', avatar: '陈', time: '30分钟前', content: '可以从运营校园公众号或者自己做一个小红书账号开始练手，积累实战经验比单纯学习理论更重要。' }
+                ]
+            },
+            {
+                id: 2,
+                author: '李晓婷',
+                avatar: '李',
+                time: '5小时前',
+                category: '经验分享',
+                tag: 'sharing',
+                title: '分享我做小红书运营的半年经验',
+                content: '从0开始做小红书，半年时间粉丝突破5万。想和大家分享一下我的运营心得：\n\n**一、内容定位**\n选择自己擅长或感兴趣的领域非常重要，我选择的是职场干货分享，因为自己对这个话题比较有积累。\n\n**二、选题技巧**\n1. 关注热点话题\n2. 挖掘用户痛点\n3. 参考爆款笔记结构\n\n**三、发布时间**\n根据数据分析，小红书的活跃时间主要在早8-9点、午12-1点、晚7-9点。\n\n**四、互动策略**\n及时回复评论，主动参与话题讨论，和粉丝建立良好互动。\n\n如果大家有具体问题，可以留言讨论！',
+                views: 312,
+                comments: 45,
+                likes: 128,
+                replies: [
+                    { id: 1, author: '张同学', avatar: '张', time: '3小时前', content: '请问做小红书需要准备哪些设备和软件呀？' },
+                    { id: 2, author: '刘同学', avatar: '刘', time: '2小时前', content: '太棒了！请问如何提高笔记的曝光量？' }
+                ]
+            },
+            {
+                id: 3,
+                author: '王浩然',
+                avatar: '王',
+                time: '昨天',
+                category: '新媒体技能',
+                tag: 'discussion',
+                title: '大家平时都用什么工具做视频剪辑？',
+                content: '最近想学视频剪辑，但是不知道该用什么软件。Pr、Final Cut Pro、剪映...太多选择了，想听听大家的建议，新手入门哪个比较好？\n\n我主要想做一些短视频内容，用于小红书、抖音等平台。希望工具能够：\n\n1. 上手简单\n2. 功能强大\n3. 输出质量高\n\n有没有推荐的学习资源？',
+                views: 256,
+                comments: 2,
+                likes: 89,
+                replies: [
+                    { id: 1, author: '赵同学', avatar: '赵', time: '昨天', content: '新手建议从剪映开始，完全免费，功能也很强大，足够满足大部分需求。' },
+                    { id: 2, author: '孙学长', avatar: '孙', time: '昨天', content: '如果是苹果生态，Final Cut Pro是首选，性能好，操作流畅。如果是Windows用户，Pr是行业标准。' }
+                ]
+            },
+            {
+                id: 4,
+                author: '陈思雨',
+                avatar: '陈',
+                time: '2天前',
+                category: '求职经验',
+                tag: 'sharing',
+                title: '拿到字节跳动新媒体运营offer的面经分享',
+                content: '刚刚拿到字节的offer，想和大家分享一下我的面试经历。\n\n**简历准备**：\n突出相关实习经历和项目经验，用数据说话。\n\n**一面（HR面）**：\n主要问基本情况、职业规划、对岗位的理解。\n\n**二面（业务面）**：\n深入问项目经历，会有一些场景题，比如"如果让你运营一个新账号，你会怎么做？"\n\n**三面（Leader面）**：\n考察深度思考能力和潜力，问了很多开放性问题。\n\n如果大家有问题可以留言，我会尽量解答！',
+                views: 512,
+                comments: 2,
+                likes: 234,
+                replies: [
+                    { id: 1, author: '周同学', avatar: '周', time: '2天前', content: '恭喜恭喜！请问面试前需要准备哪些东西？' },
+                    { id: 2, author: '吴同学', avatar: '吴', time: '1天前', content: '请问薪资大概是什么水平？' }
+                ]
+            }
+        ];
+
+        function openResource(type, category) {
+            alert(`打开${category}的${type}\n\n该资源正在加载中...\n\n功能说明：\n- 视频课程：专业讲师录制的教学视频\n- 学习文档：详细的理论知识和操作指南\n- 资料包：包含模板、案例等实用资源`);
+        }
+
+        function openNewPostModal() {
+            document.getElementById('newPostModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function submitPost() {
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+            
+            if (!title.trim()) {
+                alert('请输入帖子标题');
+                return;
+            }
+            if (!content.trim()) {
+                alert('请输入帖子内容');
+                return;
+            }
+            
+            alert('帖子发布成功！\n\n您的帖子已提交，等待审核后会显示在讨论区中。');
+            closeModal('newPostModal');
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postContent').value = '';
+            document.getElementById('postCategory').value = 'discussion';
+        }
+
+        function openPostDetail(postId) {
+            const post = postsData.find(p => p.id === postId);
+            if (!post) return;
+            
+            let content = `
+                <div class="post-detail">
+                    <div class="post-header">
+                        <div class="avatar">${post.avatar}</div>
+                        <div class="post-author">
+                            <h5>${post.author}</h5>
+                            <p class="post-meta">${post.time} · ${post.category}</p>
+                        </div>
+                        <div class="post-tags">
+                            <span class="post-tag tag-${post.tag}">${post.tag === 'question' ? '提问' : post.tag === 'sharing' ? '分享' : '讨论'}</span>
+                        </div>
+                    </div>
+                    <h3 class="post-title">${post.title}</h3>
+                    <div class="post-content">${post.content.replace(/\n/g, '<br>')}</div>
+                    <div class="post-footer">
+                        <span class="post-stat"><i class="fas fa-eye"></i> ${post.views}</span>
+                        <span class="post-stat"><i class="fas fa-comment"></i> ${post.comments}</span>
+                        <span class="post-stat"><i class="fas fa-thumbs-up"></i> ${post.likes}</span>
+                    </div>
+                </div>
+                <div class="comments-section">
+                    <h4>评论 (${post.replies.length})</h4>
+                    <div class="comments-list">
+            `;
+            
+            post.replies.forEach(reply => {
+                content += `
+                    <div class="comment-item">
+                        <div class="avatar" style="width:40px;height:40px;font-size:1rem;">${reply.avatar}</div>
+                        <div class="comment-content">
+                            <div class="comment-author">
+                                <h5>${reply.author}</h5>
+                                <span class="comment-time">${reply.time}</span>
+                            </div>
+                            <p class="comment-text">${reply.content}</p>
+                            <div class="comment-actions">
+                                <span class="comment-action" onclick="toggleReplyForm(${reply.id})"><i class="fas fa-reply"></i> 回复</span>
+                                <span class="comment-action"><i class="fas fa-thumbs-up"></i> 点赞</span>
+                            </div>
+                            <div class="reply-form" id="replyForm-${reply.id}">
+                                <textarea placeholder="写下你的回复..."></textarea>
+                                <div class="reply-form-actions">
+                                    <button class="btn-cancel" onclick="toggleReplyForm(${reply.id})">取消</button>
+                                    <button class="btn-submit" onclick="submitReply(${reply.id})">回复</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            content += `
+                    </div>
+                    <div class="comment-item" style="background-color:white;border:2px dashed var(--border-color);">
+                        <div class="avatar" style="width:40px;height:40px;font-size:1rem;background:#e2e8f0;color:#718096;">我</div>
+                        <div class="comment-content" style="flex:1;">
+                            <textarea placeholder="写下你的评论..." style="width:100%;padding:12px;border:2px solid var(--border-color);border-radius:10px;font-size:0.95rem;min-height:80px;margin-bottom:12px;resize:vertical;"></textarea>
+                            <div style="display:flex;justify-content:flex-end;"><button class="btn-submit" style="padding:10px 20px;">发表评论</button></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('postDetailBody').innerHTML = content;
+            document.getElementById('postDetailModal').classList.add('active');
+        }
+
+        function toggleReplyForm(replyId) {
+            const form = document.getElementById(`replyForm-${replyId}`);
+            if (form) {
+                form.classList.toggle('active');
+            }
+        }
+
+        function submitReply(replyId) {
+            const form = document.getElementById(`replyForm-${replyId}`);
+            const textarea = form.querySelector('textarea');
+            
+            if (textarea.value.trim()) {
+                alert('回复成功！');
+                textarea.value = '';
+                form.classList.remove('active');
+            } else {
+                alert('请输入回复内容');
+            }
+        }
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const filesContainer = document.getElementById('filesContainer');
+        const uploadProgress = document.getElementById('uploadProgress');
+        const progressFill = document.getElementById('progressFill');
+        const uploadSuccess = document.getElementById('uploadSuccess');
+        
+        let selectedFiles = [];
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            addFiles(files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            addFiles(files);
+        });
+
+        function addFiles(files) {
+            files.forEach(file => {
+                if (file.size > 50 * 1024 * 1024) {
+                    alert(`${file.name} 超过50MB限制`);
+                    return;
+                }
+                
+                const fileInfo = {
+                    id: Date.now() + Math.random(),
+                    name: file.name,
+                    size: formatFileSize(file.size),
+                    type: getFileType(file.name),
+                    file: file
+                };
+                selectedFiles.push(fileInfo);
+            });
+            
+            renderFileList();
+        }
+
+        function getFileType(filename) {
+            const ext = filename.split('.').pop().toLowerCase();
+            if (['pdf'].includes(ext)) return 'pdf';
+            if (['doc', 'docx'].includes(ext)) return 'doc';
+            if (['jpg', 'jpeg', 'png', 'gif'].includes(ext)) return 'image';
+            if (['mp4', 'mov', 'avi'].includes(ext)) return 'video';
+            return 'doc';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function renderFileList() {
+            if (selectedFiles.length === 0) {
+                fileList.style.display = 'none';
+                return;
+            }
+            
+            fileList.style.display = 'block';
+            filesContainer.innerHTML = '';
+            
+            selectedFiles.forEach(file => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div class="file-icon ${file.type}">
+                        <i class="fas ${getFileIcon(file.type)}"></i>
+                    </div>
+                    <div class="file-info">
+                        <h5>${file.name}</h5>
+                        <p>${file.size}</p>
+                    </div>
+                    <span class="file-size">${file.size}</span>
+                    <button class="file-remove" onclick="removeFile(${file.id})"><i class="fas fa-times"></i></button>
+                `;
+                filesContainer.appendChild(fileItem);
+            });
+        }
+
+        function getFileIcon(type) {
+            const icons = {
+                pdf: 'fa-file-pdf',
+                doc: 'fa-file-word',
+                image: 'fa-file-image',
+                video: 'fa-file-video'
+            };
+            return icons[type] || 'fa-file';
+        }
+
+        function removeFile(fileId) {
+            selectedFiles = selectedFiles.filter(f => f.id !== fileId);
+            renderFileList();
+        }
+
+        function handleUpload() {
+            if (selectedFiles.length === 0) {
+                alert('请先选择要上传的文件');
+                return;
+            }
+            
+            const title = document.getElementById('fileTitle').value;
+            if (!title.trim()) {
+                alert('请输入文件标题');
+                return;
+            }
+            
+            uploadProgress.classList.add('active');
+            uploadSuccess.classList.remove('active');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        uploadProgress.classList.remove('active');
+                        uploadSuccess.classList.add('active');
+                    }, 500);
+                }
+                progressFill.style.width = progress + '%';
+            }, 300);
+        }
+
+        function resetUpload() {
+            selectedFiles = [];
+            renderFileList();
+            document.getElementById('fileTitle').value = '';
+            document.getElementById('courseSelect').value = '';
+            document.getElementById('fileType').value = '';
+            document.getElementById('fileDescription').value = '';
+            uploadSuccess.classList.remove('active');
+            progressFill.style.width = '0%';
+        }
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+                
+                document.querySelectorAll('nav a').forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.community-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.community-nav a').forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.getElementById('aiAssistant').addEventListener('click', function() {
+            alert("AI答疑辅助功能\n\n您好！我是职达校园AI助手，可以为您解答以下问题：\n1. 课程学习相关问题\n2. 职业规划建议\n3. 平台使用指南\n4. 线下俱乐部加入方式\n\n此功能正在开发中，即将上线！");
+        });
+
+        document.querySelector('.btn-login').addEventListener('click', function() {
+            alert("登录功能\n\n此功能正在开发中，即将上线！");
+        });
+
+        document.querySelector('.btn-signup').addEventListener('click', function() {
+            alert("注册功能\n\n此功能正在开发中，即将上线！");
+        });
+
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 120)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

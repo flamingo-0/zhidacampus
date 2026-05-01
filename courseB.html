@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B类课程 - 职业规划+新媒体技能</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0a1628;
+            --secondary-blue: #1a365d;
+            --accent-teal: #38b2ac;
+            --accent-gold: #d4af37;
+            --light-bg: #f8fafc;
+            --text-dark: #1a202c;
+            --text-light: #4a5568;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-teal), #319795);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--accent-teal) 0%, #319795 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .course-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .course-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .course-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-title i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-teal);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .section-title h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent-teal);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .resource-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .resource-icon.video {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+        }
+
+        .resource-icon.pdf {
+            background: linear-gradient(135deg, #38a169, #319795);
+        }
+
+        .resource-icon.word {
+            background: linear-gradient(135deg, #3182ce, #2c5282);
+        }
+
+        .resource-info h4 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .resource-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .resource-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .resource-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .resource-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--accent-teal);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .download-btn:hover {
+            background-color: #319795;
+            transform: translateY(-2px);
+        }
+
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: #e53e3e;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .play-btn:hover {
+            background-color: #c53030;
+            transform: translateY(-2px);
+        }
+
+        .course-intro {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .course-intro h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .course-intro p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .course-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="ZhiDa-campus.html" class="logo">
+                <div class="logo-icon">B</div>
+                <div class="logo-text">
+                    <h1>职达校园</h1>
+                    <p>CAMPUS TO CAREER</p>
+                </div>
+            </a>
+            <a href="ZhiDa-campus.html#courses" class="back-btn">
+                <i class="fas fa-arrow-left"></i> 返回课程中心
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="course-header">
+            <h2>职业规划+新媒体技能</h2>
+            <p>提供职业规划指导，并教授基本的新媒体技能作为提升就业竞争力的附加能力，拓宽职业发展道路。</p>
+        </section>
+
+        <div class="course-container">
+            <div class="course-intro">
+                <h3><i class="fas fa-info-circle"></i> 课程简介</h3>
+                <p>本课程专为职业方向确定后决定坚守原专业的用户设计。课程将职业规划指导与新媒体技能培训相结合，帮助您在深耕本专业的同时，掌握新媒体运营能力，为职业发展增添更多可能性。</p>
+            </div>
+
+            <div class="section-title">
+                <i class="fas fa-book-open"></i>
+                <h3>学习资源</h3>
+            </div>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon video">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="resource-info">
+                            <h4>职业规划与技能提升系列</h4>
+                            <p>视频课程 · 系统职业规划指导</p>
+                        </div>
+                    </div>
+                    <div class="resource-desc">
+                        从自我认知到职业定位，从简历制作到面试技巧，全面覆盖职业规划的各个环节，助您找到适合自己的职业发展道路。
+                    </div>
+                    <div class="resource-meta">
+                        <span><i class="fas fa-clock"></i> 4小时15分钟</span>
+                        <span><i class="fas fa-eye"></i> 2,345 次观看</span>
+                    </div>
+                    <a href="resourses/B职业规划与技能提升系列.mp4" class="play-btn">
+                        <i class="fas fa-play"></i> 开始学习
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="resource-info">
+                            <h4>职业发展路径规划手册</h4>
+                            <p>PDF文档 · 完整版职业指南</p>
+                        </div>
+                    </div>
+                    <div class="resource-desc">
+                        详细的职业发展规划手册，包含职业测评工具、行业分析报告、职业发展路径图等内容。
+                    </div>
+                    <div class="resource-meta">
+                        <span><i class="fas fa-file"></i> 120页</span>
+                        <span><i class="fas fa-download"></i> 892 次下载</span>
+                    </div>
+                    <a href="resourses/B职业发展路径规划手册.pdf" class="download-btn">
+                        <i class="fas fa-download"></i> 下载文档
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
